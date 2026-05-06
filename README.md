@@ -55,8 +55,8 @@ claims-agent/
 │   ├── __init__.py
 │   ├── main.py           # FastAPI app — /health + /api/v1/claims/process
 │   ├── agent.py          # Pipeline orchestrator
-│   ├── extractor.py      # pdfplumber + regex field extraction
-│   ├── validator.py      # Missing field detection + consistency checks
+│   ├── extractor.py      # pdfplumber + regex field extraction (PDF + TXT)
+│   ├── validator.py      # Missing + inconsistent field detection
 │   ├── router.py         # Deterministic routing rules engine
 │   └── models.py         # Pydantic v2 schemas
 ├── sample_docs/
@@ -132,11 +132,16 @@ curl http://localhost:8000/health
 { "status": "ok", "version": "1.0.0" }
 ```
 
-### Process an FNOL Document
+### Process an FNOL Document (PDF or TXT)
 
 ```bash
+# PDF
 curl -X POST http://localhost:8000/api/v1/claims/process \
-  -F "file=@sample_docs/acord_loss_notice.pdf"
+  -F "file=@sample_docs/fast_track_claim.pdf"
+
+# TXT
+curl -X POST http://localhost:8000/api/v1/claims/process \
+  -F "file=@sample_docs/inconsistent_fields_claim.txt"
 ```
 
 #### Response Schema
@@ -159,10 +164,11 @@ curl -X POST http://localhost:8000/api/v1/claims/process \
     "assetId": "1HGBH41JXMN109186",
     "estimatedDamage": 8500.00,
     "claimType": "automobile",
-    "attachments": [],
+    "attachments": ["ACORD 101 Additional Remarks"],
     "initialEstimate": 8500.00
   },
   "missingFields": [],
+  "inconsistentFields": [],
   "recommendedRoute": "fast-track",
   "reasoning": "All mandatory fields are present. Estimated damage ₹8,500.00 is below the ₹25,000 threshold. No fraud indicators detected. Claim type 'automobile' does not require specialist review. Approved for fast-track processing."
 }
@@ -197,7 +203,7 @@ The following fields are required for a claim to avoid `manual-review`:
 
 ## Supported Document Types
 
-Currently tuned for **ACORD 2 Automobile Loss Notice** forms. The regex patterns anchor on ACORD's standardised field labels and work across all versions of this form. Extending to other ACORD forms (property, workers' comp) requires adding new label patterns in `extractor.py`.
+Accepts **PDF** and **TXT** formats. Tuned for ACORD 2 Automobile Loss Notice forms using label-anchor regex patterns that work across all versions. Plain text FNOL documents using `LABEL: value` format are also supported natively.
 
 ---
 
