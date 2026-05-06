@@ -1,0 +1,50 @@
+AUTOMOBILE LOSS NOTICE — FNOL (Plain Text Format)
+First Notice of Loss | ACORD 2 Compatible | Dummy Test Document
+EXPECTED ROUTE: MANUAL REVIEW (INCONSISTENT FIELDS)
+================================================================
+
+| POLICY INFORMATION
+POLICY NUMBER: POL-2026-TXT-00999
+NAME OF INSURED (First, Middle, Last): Kiran Bhat
+EFFECTIVE DATE START: 06/01/2026
+EFFECTIVE DATE END: 01/15/2026
+
+| INCIDENT INFORMATION
+DATE OF LOSS AND TIME: 07/20/2027 03:45 PM
+LINE OF BUSINESS: AUTOMOBILE
+CARRIER NAIC CODE: 55678
+STREET: 78 Brigade Road
+CITY, STATE, ZIP: Bengaluru, KA 560025
+COUNTRY: India
+REPORT NUMBER: RPT-BLR-2027-0720
+DESCRIPTION OF ACCIDENT: Claimant reports vehicle sideswiped by an unknown vehicle while parked on Brigade Road. Driver returned to find damage on the passenger side door. No witnesses present. No police report filed at the time of discovery.
+
+| INVOLVED PARTIES
+NAME OF CONTACT (First, Middle, Last): Kiran Bhat
+PRIMARY E-MAIL ADDRESS: kiran.bhat@email.com
+THIRD PARTY: Unknown
+
+| INSURED VEHICLE
+YEAR: 2021
+MAKE: Tata
+MODEL: Nexon EV
+BODY TYPE: SUV
+V.I.N.: TATANXEV1S00456789
+PLATE NUMBER: KA-02-EV-7890
+PURPOSE OF USE: Personal
+
+| DAMAGE & ESTIMATE
+DESCRIBE DAMAGE: Passenger side door severely dented, side mirror broken, door handle damaged.
+ESTIMATE AMOUNT: 12000
+INITIAL ESTIMATE: 9000
+WHERE CAN VEHICLE BE SEEN: Brigade Road Tata Service Center, Bengaluru
+
+| ATTACHMENTS
+ACORD 101: Additional Remarks Schedule attached
+ATTACHMENT 1: Photographs of vehicle damage (3 images)
+ATTACHMENT 2: Workshop preliminary estimate report
+
+| OWNER / DRIVER
+OWNER'S NAME AND ADDRESS: Kiran Bhat, 78 Brigade Road, Bengaluru KA 560025
+DRIVER'S NAME AND ADDRESS: Kiran Bhat
+RELATION TO INSURED: Self
